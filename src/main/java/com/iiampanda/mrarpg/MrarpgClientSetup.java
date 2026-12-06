@@ -27,15 +27,15 @@ public final class MrarpgClientSetup
             Minecraft mc = Minecraft.getInstance();
             if(shift && ClientState.usesBiomass() && ClientState.biomassUnlocked)
             {
-                mc.gui.setScreen(new BiomassScreen(BiomassScreen.Tab.UPGRADES));
+                mc.setScreen(new BiomassScreen(BiomassScreen.Tab.UPGRADES));
             }
             else if(ClientState.canSelect)
             {
-                mc.gui.setScreen(new MorphSelectorScreen());
+                mc.setScreen(new MorphSelectorScreen());
             }
             else if(mc.player != null)
             {
-                mc.player.sendOverlayMessage(Component.translatable("mrarpg.message.selectorDisabled"));
+                mc.player.displayClientMessage(Component.translatable("mrarpg.message.selectorDisabled"), true);
             }
         };
     }

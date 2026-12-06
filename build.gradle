@@ -6,8 +6,6 @@ version = project.mod_version
 group = project.maven_group
 base { archivesName = project.archives_base_name }
 
-
-
 sourceSets {
     main {
         java.srcDirs = [file('src/main/java')]
@@ -20,7 +18,7 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    modCompileOnly files('libs/morph-fabric-1.21.1-1.0.5.jar')
+    modCompileOnly files('libs/morph-fabric-1.21.1-1.0.7.jar')
 }
 
 processResources {
