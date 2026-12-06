@@ -24,7 +24,7 @@
     "minecraft": "~26.2",
     "java": ">=25",
     "fabric-api": "*",
-    "morph": ">=1.0.5"
+    "morph": ">=1.0.6"
   },
   "custom": {
     "credits": "Addon for Morph: Revived by iiAmPanda. Original Morph mod by iChun."
