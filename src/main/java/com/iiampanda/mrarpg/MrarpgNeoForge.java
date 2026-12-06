@@ -22,6 +22,22 @@ public class MrarpgNeoForge
     public MrarpgNeoForge(IEventBus modBus)
     {
         ITEMS.register(modBus);
+        if(net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks"))
+        {
+            IronsCompat.init();
+            NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, event ->
+            {
+                if(event.getEntity().level().isClientSide())
+                {
+                    IronsCompatClient.tick(event.getEntity());
+                }
+                else if(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp)
+                {
+                    IronsCompat.serverTick(sp);
+                }
+            });
+            NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent.class, event -> IronsCompat.forget(event.getEntity().getUUID()));
+        }
         modBus.addListener(BuildCreativeModeTabContentsEvent.class, event ->
         {
             if(event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES))
